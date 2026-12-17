@@ -2,9 +2,13 @@
 
 Launch Claude Code, Codex, or OpenCode from your tmux status bar in the current pane's directory.
 
-`[Claude] [Codex] [OpenCode] [Shell]`
+`[Claude] [Codex] [OpenCode] [Shell] [X] [Detach]`
 
-Each button opens a new window. Press your tmux prefix followed by `a` to open the same launcher from the keyboard.
+The agent and shell buttons open new windows. Click `[X]` to close the current window after confirmation. Click `[Detach]` to disconnect from the session after confirmation. Press your tmux prefix followed by `a` to open the same launcher from the keyboard.
+
+![Codex and Claude opening in separate tmux windows from the same directory](docs/demo.gif)
+
+The demo uses stand-in commands to show which directory each window opens in.
 
 ## Install
 
