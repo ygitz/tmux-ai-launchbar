@@ -2,7 +2,10 @@
 
 Launch Claude Code, Codex, or OpenCode from your tmux status bar in the current pane's directory.
 
-`[Claude] [Codex] [OpenCode] [Shell] [X] [Detach]`
+```text
+[Claude] [Codex] [OpenCode] [Shell]
+[X] [Detach]
+```
 
 The agent and shell buttons open new windows. Click `[X]` to close the current window after confirmation. Click `[Detach]` to disconnect from the session after confirmation. Press your tmux prefix followed by `a` to open the same launcher from the keyboard.
 
@@ -34,7 +37,7 @@ Reload with `tmux source-file ~/.tmux.conf`.
 
 ## Configuration
 
-The plugin enables mouse support, adds a second status line when needed, and uses `status-format[1]` for the buttons. It binds prefix + `a` and the left-click handler for the status line. Clicking a regular window tab still selects that window. If your theme or another plugin uses these same settings or bindings, check which configuration loads last.
+The plugin enables mouse support, ensures at least three status lines, places the launcher on the second line, and puts window controls on the bottom line. It binds prefix + `a` and the left-click handler for the status line. Clicking a regular window tab still selects that window. If your theme or another plugin uses these same settings or bindings, check which configuration loads last.
 
 ## License
 
