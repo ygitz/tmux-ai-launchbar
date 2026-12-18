@@ -1,13 +1,13 @@
 # tmux-ai-launchbar
 
-Launch Claude Code, Codex, or OpenCode from your tmux status bar in the current pane's directory.
+Launch Claude Code, Codex, OpenCode, or Muse from your tmux status bar in the current pane's directory.
 
 ```text
-[Claude] [Codex] [OpenCode] [Shell]
+[Claude] [Codex] [OpenCode] [Muse] [Shell]
 [X] [Detach]
 ```
 
-The agent and shell buttons open new windows. Click `[X]` to close the current window after confirmation. Click `[Detach]` to disconnect from the session after confirmation. Press your tmux prefix followed by `a` to open the same launcher from the keyboard.
+The agent and shell buttons open new windows. Click `[X]` to close the current window immediately. Click `[Detach]` to disconnect immediately while keeping the session running. Press your tmux prefix followed by `a` to open the same launcher from the keyboard.
 
 ![Codex and Claude opening in separate tmux windows from the same directory](docs/demo.gif)
 
