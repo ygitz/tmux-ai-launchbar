@@ -37,7 +37,9 @@ Reload with `tmux source-file ~/.tmux.conf`.
 
 ## Configuration
 
-The plugin enables mouse support, ensures at least three status lines, places the launcher on the second line, and puts window controls on the bottom line. It binds prefix + `a` and the left-click handler for the status line. Clicking a regular window tab still selects that window. If your theme or another plugin uses these same settings or bindings, check which configuration loads last.
+The plugin enables mouse support, ensures at least four status lines, places the launcher on the second line, shows Muse usage above the window controls, and puts the controls on the bottom line. It binds prefix + `a` and the left-click handler for the status line. Clicking a regular window tab still selects that window. If your theme or another plugin uses these same settings or bindings, check which configuration loads last.
+
+The Muse row reads up to two allowance percentages from `muse usage` on the machine running tmux. `Muse —` means the command returned no percentages. The row stays blank when `muse` is missing from tmux’s `PATH`.
 
 ## License
 
