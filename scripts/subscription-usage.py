@@ -62,23 +62,45 @@ def fetch(name):
         return {'error':'認証なし'}
     except Exception as e:
         return {'error':type(e).__name__}
+def read_cache():
+    try: return json.loads(CACHE.read_text())
+    except (OSError, ValueError): return {}
+
+def render(cached):
+    parts=[]
+    for name in PROVIDERS:
+        result=cached.get('results',{}).get(name,{'error':'取得中'})
+        if 'error' in result:
+            parts.append(name+':'+result['error']); continue
+        vals=['対象外' if v is None else str(round(v))+'%' for v in result['values']]
+        labels=result.get('labels',[])
+        vals=[(labels[i] if i<len(labels) else '')+v for i,v in enumerate(vals)]
+        parts.append(name+' '+ '/'.join(vals))
+    return ' | '.join(parts)
+
 def main():
+    cached=read_cache()
+    stale=cached.get('version') != VERSION or time.time()-cached.get('time',0)>300
+    if '--cached' in sys.argv:
+        if stale:
+            subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--refresh'],
+                stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                start_new_session=True)
+        print(render(cached))
+        return
     with open(str(CACHE)+'.lock','w') as lock:
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError: return
-        try: cached=json.loads(CACHE.read_text())
-        except Exception: cached={}
+        except BlockingIOError:
+            if '--refresh' not in sys.argv: print(render(read_cache()))
+            return
+        cached=read_cache()
         if cached.get('version') != VERSION or time.time()-cached.get('time',0)>300:
             with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
                 results=dict(zip(PROVIDERS,pool.map(fetch,PROVIDERS)))
             cached={'version':VERSION,'time':time.time(),'results':results}
-            CACHE.write_text(json.dumps(cached)); os.chmod(CACHE,0o600)
-        parts=[]
-        for name,result in cached.get('results',{}).items():
-            if 'error' in result: parts.append(name+':'+result['error']); continue
-            vals=['対象外' if v is None else str(round(v))+'%' for v in result['values']]
-            labels=result.get('labels',[])
-            vals=[(labels[i] if i<len(labels) else '')+v for i,v in enumerate(vals)]
-            parts.append(name+' '+ '/'.join(vals))
-        print(' | '.join(parts))
+            temporary=CACHE.with_suffix('.tmp')
+            fd=os.open(str(temporary),os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
+            with os.fdopen(fd,'w') as output: json.dump(cached,output)
+            os.replace(temporary,CACHE)
+        if '--refresh' not in sys.argv: print(render(cached))
 if __name__=='__main__': main()

@@ -73,6 +73,19 @@ settings, and reloads a running tmux server. It supports the launcher's four- an
 five-line layouts. Run it after setting up the launcher, and keep the added
 `source-file ~/.config/tmux/launchbar-usage.conf` line after local status overrides.
 
+For Herdr, add an entry to your existing `[ui]` section in
+`~/.config/herdr/config.toml` after installing the script:
+
+```toml
+tab_bar_right = [
+  { type = "command", command = "python3 ~/.local/bin/tmux-subscription-usage.py --cached", interval_seconds = 30, timeout_seconds = 5 },
+]
+```
+
+Run `herdr server reload-config`. `--cached` renders immediately and refreshes
+expired data in the background. Concurrent tmux/Herdr requests keep showing the
+cached values instead of returning empty output. A first fetch shows `取得中`.
+
 ## License
 
 MIT
