@@ -51,8 +51,8 @@ sh ~/.tmux/plugins/tmux-ai-launchbar/scripts/install-usage.sh
 ```
 
 This adds Claude and Codex used percentages (short window / weekly), agy weekly
-used percentages, and the existing Muse display. Grok is omitted. agy currently
-only supplies a weekly quota. Data is cached for five minutes. Muse `—` means
+used percentages, and Muse allowance percentages. Grok is omitted. agy currently
+only supplies a weekly quota. Data is cached for five minutes. Muse `データなし` means
 no percentage was returned.
 
 Sign in to Claude, Codex, and agy **on each machine**. Claude credentials are read

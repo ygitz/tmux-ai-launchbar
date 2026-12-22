@@ -8,9 +8,9 @@ cp "$plugin_dir/scripts/subscription-usage.py" "$HOME/.local/bin/tmux-subscripti
 cat > "$HOME/.config/tmux/launchbar-usage.conf" <<'CONF'
 # Load after the launcher and any local status-format overrides.
 if-shell -F '#{==:#{status},5}' {
-    set -gF 'status-format[3]' '#[align=left,fg=colour82]##(python3 ~/.local/bin/tmux-subscription-usage.py)  ##(#{@launchbar-muse-usage})'
+    set -gF 'status-format[3]' '#[align=left,fg=colour82]##(python3 ~/.local/bin/tmux-subscription-usage.py)'
 } {
-    set -gF 'status-format[2]' '#[align=left,fg=colour82]##(python3 ~/.local/bin/tmux-subscription-usage.py)  ##(#{@launchbar-muse-usage})'
+    set -gF 'status-format[2]' '#[align=left,fg=colour82]##(python3 ~/.local/bin/tmux-subscription-usage.py)'
 }
 CONF
 config="$HOME/.tmux.conf"

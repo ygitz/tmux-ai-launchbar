@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-import shutil, concurrent.futures, fcntl, json, os, time, urllib.request, urllib.error, subprocess, sys
+import re, shutil, concurrent.futures, fcntl, json, os, time, urllib.request, urllib.error, subprocess, sys
 from pathlib import Path
 HOME=Path.home()
 CACHE=HOME/'.cache/tmux-subscription-usage.json'
 CACHE.parent.mkdir(parents=True, exist_ok=True)
-VERSION=5
-PROVIDERS=('Claude','Codex','agy')
+VERSION=6
+PROVIDERS=('Claude','Codex','agy','Muse')
 def cli_usage(name):
     executable=shutil.which('agy')
     if not executable:
@@ -23,6 +23,18 @@ def cli_usage(name):
         vals=[(1-b['remaining_fraction'])*100 for b in buckets]
         labels=[{'weekly':'週','daily':'日'}.get(b.get('window'),'') for b in buckets]
         return {'values':vals,'labels':labels} if vals else {'error':'取得不可'}
+def muse_usage():
+    executable=shutil.which('muse')
+    if not executable:
+        candidate=HOME/'.local/bin/muse'
+        if not candidate.exists(): return {'error':'未インストール'}
+        executable=str(candidate)
+    result=subprocess.run([executable,'usage'],capture_output=True,text=True,timeout=25)
+    if result.returncode: return {'error':'取得失敗'}
+    percentages=re.findall(r'[0-9]+(?:[.][0-9]+)?%',result.stdout)
+    if not percentages: return {'error':'データなし'}
+    return {'text':' / '.join(percentages[:2])}
+
 def claude_auth():
     if sys.platform == 'darwin':
         try:
@@ -38,6 +50,8 @@ def claude_auth():
     return json.loads(path.read_text())['claudeAiOauth']
 def fetch(name):
     try:
+        if name=='Muse':
+            return muse_usage()
         if name=='agy':
             return cli_usage(name)
         if name=='Claude':
@@ -70,6 +84,8 @@ def render(cached):
     parts=[]
     for name in PROVIDERS:
         result=cached.get('results',{}).get(name,{'error':'取得中'})
+        if 'text' in result:
+            parts.append(name+' '+result['text']); continue
         if 'error' in result:
             parts.append(name+':'+result['error']); continue
         vals=['対象外' if v is None else str(round(v))+'%' for v in result['values']]
@@ -95,7 +111,7 @@ def main():
             return
         cached=read_cache()
         if cached.get('version') != VERSION or time.time()-cached.get('time',0)>300:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
                 results=dict(zip(PROVIDERS,pool.map(fetch,PROVIDERS)))
             cached={'version':VERSION,'time':time.time(),'results':results}
             temporary=CACHE.with_suffix('.tmp')
