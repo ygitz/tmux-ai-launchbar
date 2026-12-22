@@ -41,6 +41,38 @@ The plugin enables mouse support, ensures at least four status lines, places the
 
 The Muse row reads up to two allowance percentages from `muse usage` on the machine running tmux. `Muse —` means the command returned no percentages. The row stays blank when `muse` is missing from tmux’s `PATH`.
 
+## Optional subscription usage (Linux / macOS)
+
+Requires Python 3 (`brew install python` on Mac). With a checkout at
+`~/.tmux/plugins/tmux-ai-launchbar`, install the usage row with:
+
+```sh
+sh ~/.tmux/plugins/tmux-ai-launchbar/scripts/install-usage.sh
+```
+
+This adds Claude and Codex used percentages (short window / weekly), agy weekly
+used percentages, and the existing Muse display. Grok is omitted. agy currently
+only supplies a weekly quota. Data is cached for five minutes. Muse `—` means
+no percentage was returned.
+
+Sign in to Claude, Codex, and agy **on each machine**. Claude credentials are read
+from macOS Keychain or the local Claude configuration; Codex uses `~/.codex/auth.json`.
+The installer copies only program code, never credentials or usage caches.
+Ensure `python3`, `agy`, and `muse` are on tmux's PATH; agy also supports
+`~/.local/bin/agy`. Homebrew tools may require restarting tmux after installation.
+
+To update on Mac or Linux:
+
+```sh
+git -C ~/.tmux/plugins/tmux-ai-launchbar pull --ff-only
+sh ~/.tmux/plugins/tmux-ai-launchbar/scripts/install-usage.sh
+```
+
+The installer backs up `~/.tmux.conf` before adding its include, preserves existing
+settings, and reloads a running tmux server. It supports the launcher's four- and
+five-line layouts. Run it after setting up the launcher, and keep the added
+`source-file ~/.config/tmux/launchbar-usage.conf` line after local status overrides.
+
 ## License
 
 MIT
