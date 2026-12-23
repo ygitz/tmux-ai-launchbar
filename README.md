@@ -1,9 +1,9 @@
 # tmux-ai-launchbar
 
-Launch Claude Code, Codex, OpenCode, or Muse from your tmux status bar in the current pane's directory.
+Launch Claude Code, Codex, OpenCode, Muse, or agy from your tmux status bar in the current pane's directory.
 
 ```text
-[Claude] [Codex] [OpenCode] [Muse] [Shell]
+[Claude] [Codex] [OpenCode] [Muse] [agy] [Shell]
 [X] [Detach]
 ```
 
@@ -52,7 +52,7 @@ sh ~/.tmux/plugins/tmux-ai-launchbar/scripts/install-usage.sh
 
 This adds Claude and Codex used percentages (short window / weekly), agy weekly
 used percentages, and Muse allowance percentages. Grok is omitted. agy currently
-only supplies a weekly quota. Data is cached for five minutes. Muse `データなし` means
+only supplies a weekly quota, labeled `wk`. Data is cached for five minutes. Muse `データなし` means
 no percentage was returned.
 
 Sign in to Claude, Codex, and agy **on each machine**. Claude credentials are read

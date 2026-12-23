@@ -89,7 +89,7 @@ def render(cached):
         if 'error' in result:
             parts.append(name+':'+result['error']); continue
         vals=['対象外' if v is None else str(round(v))+'%' for v in result['values']]
-        labels=result.get('labels',[])
+        labels=[{'週':'wk ', '日':'day '}.get(label,label) for label in result.get('labels',[])]
         vals=[(labels[i] if i<len(labels) else '')+v for i,v in enumerate(vals)]
         parts.append(name+' '+ '/'.join(vals))
     return ' | '.join(parts)
@@ -102,7 +102,7 @@ def render_compact(cached):
             text=result['text'].replace(' / ','/').replace('%/','/')
         elif 'values' in result:
             text='/'.join('—' if v is None else str(round(v)) for v in result['values'])+'%'
-            if name=='agy' and result.get('labels')==['週']: text='週'+text
+            if name=='agy' and result.get('labels')==['週']: text=' wk'+text
         else:
             text='—'
         parts.append(name+text)
