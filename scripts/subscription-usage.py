@@ -94,7 +94,22 @@ def render(cached):
         parts.append(name+' '+ '/'.join(vals))
     return ' | '.join(parts)
 
+def render_compact(cached):
+    parts=[]
+    for name in PROVIDERS:
+        result=cached.get('results',{}).get(name,{})
+        if 'text' in result:
+            text=result['text'].replace(' / ','/').replace('%/','/')
+        elif 'values' in result:
+            text='/'.join('—' if v is None else str(round(v)) for v in result['values'])+'%'
+            if name=='agy' and result.get('labels')==['週']: text='週'+text
+        else:
+            text='—'
+        parts.append(name+text)
+    return ' '.join(parts)
+
 def main():
+    display=render_compact if '--compact' in sys.argv else render
     cached=read_cache()
     stale=cached.get('version') != VERSION or time.time()-cached.get('time',0)>300
     if '--cached' in sys.argv:
@@ -102,12 +117,12 @@ def main():
             subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--refresh'],
                 stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                 start_new_session=True)
-        print(render(cached))
+        print(display(cached))
         return
     with open(str(CACHE)+'.lock','w') as lock:
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:
-            if '--refresh' not in sys.argv: print(render(read_cache()))
+            if '--refresh' not in sys.argv: print(display(read_cache()))
             return
         cached=read_cache()
         if cached.get('version') != VERSION or time.time()-cached.get('time',0)>300:
@@ -118,5 +133,5 @@ def main():
             fd=os.open(str(temporary),os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
             with os.fdopen(fd,'w') as output: json.dump(cached,output)
             os.replace(temporary,CACHE)
-        if '--refresh' not in sys.argv: print(render(cached))
+        if '--refresh' not in sys.argv: print(display(cached))
 if __name__=='__main__': main()

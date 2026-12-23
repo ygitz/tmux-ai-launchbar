@@ -78,13 +78,16 @@ For Herdr, add an entry to your existing `[ui]` section in
 
 ```toml
 tab_bar_right = [
-  { type = "command", command = "python3 ~/.local/bin/tmux-subscription-usage.py --cached", interval_seconds = 30, timeout_seconds = 5 },
+  { type = "command", command = "python3 ~/.local/bin/tmux-subscription-usage.py --cached --compact", interval_seconds = 30, timeout_seconds = 5 },
 ]
 ```
 
 Run `herdr server reload-config`. `--cached` renders immediately and refreshes
 expired data in the background. Concurrent tmux/Herdr requests keep showing the
-cached values instead of returning empty output. A first fetch shows `取得中`.
+cached values instead of returning empty output. A first fetch shows `取得中`
+in the full display. `--compact` keeps all four providers visible on narrower
+Herdr windows; `Muse—` means no usage data. Herdr hides the entire status
+area if it cannot fit beside the tabs.
 
 ## License
 
